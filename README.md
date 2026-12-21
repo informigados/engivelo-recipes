@@ -10,8 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-16A34A)](LICENSE)
 
 [🚀 Quickstart](#quickstart) · [📚 Recipes](#recipe-index) ·
-[🛠️ Reference app](examples/reference-app/README.md) · [🤝 Contribute](CONTRIBUTING.md) ·
-[🇧🇷 Português](docs/pt-BR/README.md)
+[🛠️ Reference app](examples/reference-app/README.md) · [🤝 Contribute](CONTRIBUTING.md)
 
 ## 📦 What's included
 
