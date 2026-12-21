@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ci-smoke",
+  "title": "Gate CI with a production browser smoke test",
+  "category": "testing",
+  "kind": "example",
+  "maturity": "tested",
+  "stack": [
+    "Node.js",
+    "Next.js",
+    "PostgreSQL",
+    "Playwright"
+  ],
+  "testedVersions": { "node": "26.12.1", "next": "16.5.3", "postgresql": "18.7", "playwright": "1.66.1" },
+  "testedAt": "2026-12-21",
+  "examplePath": "examples/reference-app",
+  "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:smoke",
+  "references": [
+    "https://playwright.dev/docs/ci",
+    "https://nextjs.org/docs/app/guides/testing/playwright",
+    "https://docs.github.com/en/actions/using-jobs/using-conditions-to-control-job-execution"
+  ],
+  "dependencies": [
+    "next",
+    "@playwright/test"
+  ],
+  "skillPath": "skills/ci-smoke/SKILL.md",
+  "tags": [
+    "ci",
+    "e2e",
+    "playwright"
+  ]
+}

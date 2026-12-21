@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+    environment:
+      POSTGRES_USER: recipes
+      POSTGRES_DB: recipes
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ports:
+      - '127.0.0.1:54329:5432'
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'recipes', '-d', 'recipes']
+      interval: 2s
+      timeout: 3s
+      retries: 20

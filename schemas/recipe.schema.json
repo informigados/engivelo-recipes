@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Engivelo recipe metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "id", "title", "category", "kind", "maturity", "stack",
+    "testedVersions", "testedAt", "examplePath", "testCommand", "references",
+    "dependencies", "skillPath", "tags"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "#/$defs/slug" },
+    "title": { "$ref": "#/$defs/line" },
+    "category": {
+      "enum": [
+        "architecture", "authentication", "authorization", "multi-tenancy",
+        "validation", "database", "billing", "observability", "ui", "testing"
+      ]
+    },
+    "kind": { "enum": ["guide", "example"] },
+    "maturity": { "enum": ["draft", "tested", "deprecated"] },
+    "stack": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/line" }
+    },
+    "testedVersions": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/line" },
+      "additionalProperties": { "$ref": "#/$defs/line" }
+    },
+    "testedAt": { "type": ["string", "null"], "format": "date" },
+    "examplePath": {
+      "type": ["string", "null"],
+      "pattern": "^examples(?:/[a-z0-9]+(?:-[a-z0-9]+)*)+$"
+    },
+    "testCommand": { "anyOf": [{ "$ref": "#/$defs/line" }, { "type": "null" }] },
+    "references": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "type": "string", "format": "uri", "pattern": "^https://[^/@?#]+(?:[/?#]|$)" }
+    },
+    "dependencies": {
+      "type": "array", "uniqueItems": true,
+      "items": { "$ref": "#/$defs/line" }
+    },
+    "skillPath": {
+      "type": ["string", "null"],
+      "pattern": "^skills/[a-z0-9]+(?:-[a-z0-9]+)*/SKILL\\.md$"
+    },
+    "tags": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/slug" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "guide" } } },
+      "then": {
+        "properties": {
+          "maturity": { "enum": ["draft", "deprecated"] },
+          "examplePath": { "type": "null" },
+          "testCommand": { "type": "null" },
+          "testedAt": { "type": "null" },
+          "testedVersions": { "type": "object", "maxProperties": 0 }
+        }
+      },
+      "else": {
+        "properties": {
+          "examplePath": { "type": "string" },
+          "testCommand": { "type": "string" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "maturity": { "const": "tested" } } },
+      "then": {
+        "properties": {
+          "testedAt": { "type": "string" },
+          "testedVersions": { "type": "object", "minProperties": 1 }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "slug": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "line": { "type": "string", "maxLength": 240, "pattern": "^\\S(?:[^\\r\\n]*\\S)?$" }
+  }
+}

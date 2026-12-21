@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "replace-with-slug",
+  "title": "Replace with the English recipe title",
+  "category": "architecture",
+  "kind": "guide",
+  "maturity": "draft",
+  "stack": ["TypeScript"],
+  "testedVersions": {},
+  "testedAt": null,
+  "examplePath": null,
+  "testCommand": null,
+  "references": ["https://www.typescriptlang.org/docs/"],
+  "dependencies": [],
+  "skillPath": null,
+  "tags": ["typescript"]
+}

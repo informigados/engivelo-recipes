@@ -1,0 +1,57 @@
+name: Catalog
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm --filter @engivelo/reference-app build
+      - run: pnpm --filter @engivelo/reference-app test:boot
+      - if: runner.os == 'Linux'
+        name: Install Chromium for browser checks
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_GC: '1'
+        run: pnpm --filter @engivelo/reference-app exec playwright install --with-deps --only-shell chromium
+      - if: runner.os == 'Linux'
+        name: Test the production app against PostgreSQL and Chromium
+        shell: bash
+        working-directory: examples/reference-app
+        run: |
+          password="$(openssl rand -hex 24)"
+          echo "::add-mask::$password"
+          printf 'POSTGRES_PASSWORD=%s\n' "$password" > .env.ci
+          docker compose --env-file .env.ci up -d --wait --wait-timeout 60
+          export TEST_DATABASE_URL="postgresql://recipes:$password@127.0.0.1:54329/postgres"
+          pnpm test:integration
+          pnpm test:e2e
+      - if: always() && runner.os == 'Linux'
+        name: Stop PostgreSQL
+        shell: bash
+        working-directory: examples/reference-app
+        run: |
+          if [ -f .env.ci ]; then
+            docker compose --env-file .env.ci down
+          fi
+      - run: pnpm build
+      - run: git diff --exit-code -- README.md catalog.json examples/reference-app/tsconfig.json

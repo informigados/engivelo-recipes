@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "recipes": [
+    {
+      "schemaVersion": 1,
+      "id": "env-config",
+      "title": "Validate server configuration at startup",
+      "category": "architecture",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "TypeScript",
+        "Next.js"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "typescript": "6.0.3",
+        "next": "16.5.3"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:boot",
+      "references": [
+        "https://nextjs.org/docs/app/guides/instrumentation",
+        "https://nextjs.org/docs/app/guides/environment-variables",
+        "https://nodejs.org/api/url.html"
+      ],
+      "dependencies": [
+        "next"
+      ],
+      "skillPath": "skills/env-config/SKILL.md",
+      "tags": [
+        "configuration",
+        "nextjs",
+        "startup"
+      ],
+      "readmePath": "recipes/architecture/env-config/README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "session",
+      "title": "Use a database-backed session",
+      "category": "authentication",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "Better Auth"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "next": "16.5.3",
+        "postgresql": "18.7",
+        "better-auth": "1.7.31"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:integration session",
+      "references": [
+        "https://better-auth.com/docs/integrations/next",
+        "https://better-auth.com/docs/concepts/session-management",
+        "https://better-auth.com/docs/adapters/postgresql"
+      ],
+      "dependencies": [
+        "better-auth",
+        "next",
+        "pg"
+      ],
+      "skillPath": "skills/session/SKILL.md",
+      "tags": [
+        "authentication",
+        "nextjs",
+        "postgresql",
+        "session"
+      ],
+      "readmePath": "recipes/authentication/session/README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "rbac",
+      "title": "Enforce administrator permissions on the server",
+      "category": "authorization",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "Next.js",
+        "PostgreSQL"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "next": "16.5.3",
+        "postgresql": "18.7",
+        "better-auth": "1.7.31"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:integration rbac",
+      "references": [
+        "https://nextjs.org/docs/app/guides/authentication",
+        "https://www.postgresql.org/docs/18/ddl-constraints.html"
+      ],
+      "dependencies": [
+        "better-auth",
+        "next",
+        "pg"
+      ],
+      "skillPath": "skills/rbac/SKILL.md",
+      "tags": [
+        "authorization",
+        "postgresql",
+        "rbac"
+      ],
+      "readmePath": "recipes/authorization/rbac/README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "idempotent-webhook",
+      "title": "Make a synthetic webhook idempotent",
+      "category": "billing",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "Zod"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "next": "16.5.3",
+        "postgresql": "18.7"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:integration webhook",
+      "references": [
+        "https://www.postgresql.org/docs/18/sql-insert.html",
+        "https://www.postgresql.org/docs/18/transaction-iso.html"
+      ],
+      "dependencies": [
+        "pg",
+        "zod"
+      ],
+      "skillPath": "skills/idempotent-webhook/SKILL.md",
+      "tags": [
+        "postgresql",
+        "idempotency",
+        "webhook"
+      ],
+      "readmePath": "recipes/billing/idempotent-webhook/README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "migrations",
+      "title": "Apply and verify PostgreSQL schema migrations",
+      "category": "database",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "postgresql": "18.7",
+        "pg": "8.23.1",
+        "better-auth": "1.7.31"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app test:integration migrations",
+      "references": [
+        "https://www.postgresql.org/docs/18/tutorial-transactions.html",
+        "https://www.postgresql.org/docs/18/explicit-locking.html#ADVISORY-LOCKS",
+        "https://node-postgres.com/features/transactions",
+        "https://better-auth.com/docs/concepts/database"
+      ],
+      "dependencies": [
+        "pg"
+      ],
+      "skillPath": "skills/migrations/SKILL.md",
+      "tags": [
+        "database",
+        "migrations",
+        "postgresql"
+      ],
+      "readmePath": "recipes/database/migrations/README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "isolation",
+      "title": "Scope project access to the authenticated tenant",
+      "category": "multi-tenancy",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "Next.js",
+        "PostgreSQL"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "next": "16.5.3",
+        "postgresql": "18.7",
+        "better-auth": "1.7.31"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:integration isolation",
+      "references": [
+        "https://nextjs.org/docs/app/guides/authentication",
+        "https://www.postgresql.org/docs/18/ddl-constraints.html",
+        "https://node-postgres.com/features/queries"
+      ],
+      "dependencies": [
+        "better-auth",
+        "next",
+        "pg"
+      ],
+      "skillPath": "skills/isolation/SKILL.md",
+      "tags": [
+        "authorization",
+        "isolation",
+        "postgresql",
+        "tenancy"
+      ],
+      "readmePath": "recipes/multi-tenancy/isolation/README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "safe-logging",
+      "title": "Emit structured logs without sensitive data",
+      "category": "observability",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "Next.js"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "next": "16.5.3",
+        "postgresql": "18.7"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:integration logging",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+        "https://nodejs.org/api/console.html"
+      ],
+      "dependencies": [
+        "next"
+      ],
+      "skillPath": "skills/safe-logging/SKILL.md",
+      "tags": [
+        "logging",
+        "redaction",
+        "privacy"
+      ],
+      "readmePath": "recipes/observability/safe-logging/README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "ci-smoke",
+      "title": "Gate CI with a production browser smoke test",
+      "category": "testing",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "Playwright"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "next": "16.5.3",
+        "postgresql": "18.7",
+        "playwright": "1.66.1"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:smoke",
+      "references": [
+        "https://playwright.dev/docs/ci",
+        "https://nextjs.org/docs/app/guides/testing/playwright",
+        "https://docs.github.com/en/actions/using-jobs/using-conditions-to-control-job-execution"
+      ],
+      "dependencies": [
+        "next",
+        "@playwright/test"
+      ],
+      "skillPath": "skills/ci-smoke/SKILL.md",
+      "tags": [
+        "ci",
+        "e2e",
+        "playwright"
+      ],
+      "readmePath": "recipes/testing/ci-smoke/README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "form-states",
+      "title": "Build an accessible task form with real submission",
+      "category": "ui",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "Playwright"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "next": "16.5.3",
+        "postgresql": "18.7",
+        "playwright": "1.66.1"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:e2e form-states.spec.ts",
+      "references": [
+        "https://www.w3.org/WAI/tutorials/forms/notifications/",
+        "https://www.w3.org/TR/WCAG22/",
+        "https://playwright.dev/docs/actionability"
+      ],
+      "dependencies": [
+        "next",
+        "react",
+        "@playwright/test"
+      ],
+      "skillPath": "skills/form-states/SKILL.md",
+      "tags": [
+        "accessibility",
+        "forms",
+        "playwright"
+      ],
+      "readmePath": "recipes/ui/form-states/README.md"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "server-validation",
+      "title": "Validate and persist a task on the server",
+      "category": "validation",
+      "kind": "example",
+      "maturity": "tested",
+      "stack": [
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "Zod"
+      ],
+      "testedVersions": {
+        "node": "26.12.1",
+        "next": "16.5.3",
+        "postgresql": "18.7",
+        "zod": "4.6.7"
+      },
+      "testedAt": "2026-12-21",
+      "examplePath": "examples/reference-app",
+      "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:integration validation",
+      "references": [
+        "https://zod.dev/basics",
+        "https://nextjs.org/docs/app/api-reference/file-conventions/route",
+        "https://www.postgresql.org/docs/18/ddl-constraints.html"
+      ],
+      "dependencies": [
+        "better-auth",
+        "next",
+        "pg",
+        "zod"
+      ],
+      "skillPath": "skills/server-validation/SKILL.md",
+      "tags": [
+        "postgresql",
+        "server-validation",
+        "zod"
+      ],
+      "readmePath": "recipes/validation/server-validation/README.md"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "form-states",
+  "title": "Build an accessible task form with real submission",
+  "category": "ui",
+  "kind": "example",
+  "maturity": "tested",
+  "stack": [
+    "Node.js",
+    "Next.js",
+    "PostgreSQL",
+    "Playwright"
+  ],
+  "testedVersions": { "node": "26.12.1", "next": "16.5.3", "postgresql": "18.7", "playwright": "1.66.1" },
+  "testedAt": "2026-12-21",
+  "examplePath": "examples/reference-app",
+  "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:e2e form-states.spec.ts",
+  "references": [
+    "https://www.w3.org/WAI/tutorials/forms/notifications/",
+    "https://www.w3.org/TR/WCAG22/",
+    "https://playwright.dev/docs/actionability"
+  ],
+  "dependencies": [
+    "next",
+    "react",
+    "@playwright/test"
+  ],
+  "skillPath": "skills/form-states/SKILL.md",
+  "tags": [
+    "accessibility",
+    "forms",
+    "playwright"
+  ]
+}

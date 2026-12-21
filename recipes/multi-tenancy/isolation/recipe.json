@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "isolation",
+  "title": "Scope project access to the authenticated tenant",
+  "category": "multi-tenancy",
+  "kind": "example",
+  "maturity": "tested",
+  "stack": ["Node.js", "Next.js", "PostgreSQL"],
+  "testedVersions": { "node": "26.12.1", "next": "16.5.3", "postgresql": "18.7", "better-auth": "1.7.31" },
+  "testedAt": "2026-12-21",
+  "examplePath": "examples/reference-app",
+  "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:integration isolation",
+  "references": [
+    "https://nextjs.org/docs/app/guides/authentication",
+    "https://www.postgresql.org/docs/18/ddl-constraints.html",
+    "https://node-postgres.com/features/queries"
+  ],
+  "dependencies": ["better-auth", "next", "pg"],
+  "skillPath": "skills/isolation/SKILL.md",
+  "tags": ["authorization", "isolation", "postgresql", "tenancy"]
+}

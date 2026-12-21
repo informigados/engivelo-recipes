@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "migrations",
+  "title": "Apply and verify PostgreSQL schema migrations",
+  "category": "database",
+  "kind": "example",
+  "maturity": "tested",
+  "stack": ["Node.js", "PostgreSQL"],
+  "testedVersions": { "node": "26.12.1", "postgresql": "18.7", "pg": "8.23.1", "better-auth": "1.7.31" },
+  "testedAt": "2026-12-21",
+  "examplePath": "examples/reference-app",
+  "testCommand": "pnpm --filter @engivelo/reference-app test:integration migrations",
+  "references": [
+    "https://www.postgresql.org/docs/18/tutorial-transactions.html",
+    "https://www.postgresql.org/docs/18/explicit-locking.html#ADVISORY-LOCKS",
+    "https://node-postgres.com/features/transactions",
+    "https://better-auth.com/docs/concepts/database"
+  ],
+  "dependencies": ["pg"],
+  "skillPath": "skills/migrations/SKILL.md",
+  "tags": ["database", "migrations", "postgresql"]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "repeated",
+  "title": "Second synthetic entry",
+  "category": "testing",
+  "kind": "example",
+  "maturity": "draft",
+  "stack": ["TypeScript"],
+  "testedVersions": {},
+  "testedAt": null,
+  "examplePath": "examples/missing",
+  "testCommand": "pnpm test",
+  "references": ["https://www.typescriptlang.org/docs/"],
+  "dependencies": [],
+  "skillPath": "skills/missing/SKILL.md",
+  "tags": ["fixture"]
+}

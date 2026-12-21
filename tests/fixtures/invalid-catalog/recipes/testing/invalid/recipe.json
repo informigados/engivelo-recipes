@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "invalid",
+  "title": "Invalid synthetic metadata",
+  "category": "testing",
+  "kind": "guide",
+  "maturity": "verified",
+  "stack": ["TypeScript"],
+  "testedVersions": {},
+  "testedAt": null,
+  "examplePath": null,
+  "testCommand": null,
+  "references": ["https://www.typescriptlang.org/docs/"],
+  "dependencies": [],
+  "skillPath": null,
+  "tags": ["fixture"]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "server-validation",
+  "title": "Validate and persist a task on the server",
+  "category": "validation",
+  "kind": "example",
+  "maturity": "tested",
+  "stack": ["Node.js", "Next.js", "PostgreSQL", "Zod"],
+  "testedVersions": { "node": "26.12.1", "next": "16.5.3", "postgresql": "18.7", "zod": "4.6.7" },
+  "testedAt": "2026-12-21",
+  "examplePath": "examples/reference-app",
+  "testCommand": "pnpm --filter @engivelo/reference-app build && pnpm --filter @engivelo/reference-app test:integration validation",
+  "references": [
+    "https://zod.dev/basics",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/route",
+    "https://www.postgresql.org/docs/18/ddl-constraints.html"
+  ],
+  "dependencies": ["better-auth", "next", "pg", "zod"],
+  "skillPath": "skills/server-validation/SKILL.md",
+  "tags": ["postgresql", "server-validation", "zod"]
+}

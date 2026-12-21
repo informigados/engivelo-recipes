@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f6f2;
+  --ink: #211d2b;
+  --muted: #514959;
+  --line: #b7aebc;
+  --accent: #482688;
+  --accent-hover: #35196d;
+  --danger: #9a243e;
+  --success: #215838;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+
+.site-header {
+  padding: 1rem max(1.25rem, calc((100% - 68rem) / 2));
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header a {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+main {
+  width: min(100% - 2.5rem, 68rem);
+  margin: clamp(2rem, 8vw, 5.5rem) auto 4rem;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font: 500 clamp(2.2rem, 6vw, 3.8rem)/1.08 Georgia, serif;
+  letter-spacing: -0.04em;
+}
+
+.project-context { margin: 0 0 2rem; color: var(--muted); }
+.project-list { max-width: 34rem; margin: 1.75rem 0; padding: 0; list-style: none; }
+.project-list li { border-top: 1px solid var(--line); }
+.project-list a { display: block; padding: 0.8rem 0; font-weight: 650; }
+.action-form { display: grid; max-width: 29rem; gap: 1rem; }
+.action-form label { display: block; margin-bottom: 0.35rem; font-weight: 650; }
+.hint { margin: 0.3rem 0 0; color: var(--muted); }
+.feedback { min-height: 1.75rem; margin: 0; overflow-wrap: anywhere; }
+.feedback:not(:empty) { margin-bottom: 0.5rem; }
+[role='alert'] { color: var(--danger); font-weight: 650; }
+[data-state='success'] { color: var(--success); font-weight: 650; }
+
+input, button {
+  min-height: 2.9rem;
+  border-radius: 0.28rem;
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #766d80;
+  background: white;
+  color: var(--ink);
+  padding: 0.5rem 0.7rem;
+}
+
+input[aria-invalid='true'] { border: 2px solid var(--danger); }
+button {
+  justify-self: start;
+  border: 1px solid transparent;
+  padding: 0.55rem 1rem;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+button:hover { background: var(--accent-hover); }
+button[aria-disabled='true'] { cursor: wait; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
