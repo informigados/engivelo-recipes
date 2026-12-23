@@ -80,4 +80,13 @@ focus, contrast, and smoke scenarios. See the [engineering notes](docs/en/engine
 ## 🤝 Community
 
 [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) ·
-[Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+[Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE) 
+
+## 👥 Authors
+
+- [Alex Brito](https://github.com/alexbritodev)
+- [INformigados](https://github.com/informigados)
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
